@@ -1,0 +1,138 @@
+==============================================================
+  BUSCA EXAUSTIVA: Double Threats para Phi5 e Phi7
+  Cyclotomic Closure Defects in Higher-Order Divisor Sums
+==============================================================
+
+Parametros:
+  Phi5 double threats:  x <= 100000
+  Phi5 triple threats:  x <= 10000
+  Phi7 double threats:  x <= 10000
+  Verificacao teor.:    b <= 1000000
+  Estatisticas:         p <  10000
+  Output: resultados_busca.txt
+
+==============================================================
+  PARTE 1: VERIFICACAO DOS TEOREMAS ANALITICOS
+==============================================================
+
+  Teorema 2: Phi5(b-1) < Phi10(b) < Phi5(b), b <= 1000000
+    Verificado: 0 violacoes em 999999 valores (0.1s)
+
+  Teorema 4 (q=7): Phi7(b-1) < Phi14(b) < Phi7(b), b <= 1000000
+    Verificado: 0 violacoes em 999999 valores (0.1s)
+
+==============================================================
+  PARTE 2: Phi3 DOUBLE THREATS (referencia)
+==============================================================
+  Phi3-primos com a <= 50000: 5759  (0.1s)
+    *** ENCONTRADO: Phi3(9) = Phi3(2) * Phi3(3) ***
+    *** ENCONTRADO: Phi3(36) = Phi3(5) * Phi3(6) ***
+    *** ENCONTRADO: Phi3(225) = Phi3(14) * Phi3(15) ***
+    *** ENCONTRADO: Phi3(441) = Phi3(20) * Phi3(21) ***
+    *** ENCONTRADO: Phi3(6084) = Phi3(77) * Phi3(78) ***
+    *** ENCONTRADO: Phi3(8100) = Phi3(89) * Phi3(90) ***
+    *** ENCONTRADO: Phi3(12321) = Phi3(110) * Phi3(111) ***
+    *** ENCONTRADO: Phi3(26244) = Phi3(161) * Phi3(162) ***
+    *** ENCONTRADO: Phi3(28224) = Phi3(167) * Phi3(168) ***
+    *** ENCONTRADO: Phi3(35721) = Phi3(188) * Phi3(189) ***
+
+  Phi3 double threats (x <= 50000): 10 (todos tipo b^2)  (0.1s)
+    Phi3(9) = Phi3(2) * Phi3(3)
+    Phi3(36) = Phi3(5) * Phi3(6)
+    Phi3(225) = Phi3(14) * Phi3(15)
+    Phi3(441) = Phi3(20) * Phi3(21)
+    Phi3(6084) = Phi3(77) * Phi3(78)
+    Phi3(8100) = Phi3(89) * Phi3(90)
+    Phi3(12321) = Phi3(110) * Phi3(111)
+    Phi3(26244) = Phi3(161) * Phi3(162)
+    Phi3(28224) = Phi3(167) * Phi3(168)
+    Phi3(35721) = Phi3(188) * Phi3(189)
+
+==============================================================
+  PARTE 3: Phi5 DOUBLE THREATS (x <= 100000)
+==============================================================
+  Phi5-primos com a <= 100000: 7006  (1.0s)
+
+  Phi5 double threats (x <= 100000): 0  (0.2s)
+
+==============================================================
+  PARTE 4: Phi5 TRIPLE THREATS (x <= 10000)
+==============================================================
+
+  Phi5 triple threats (x <= 10000): 0  (0.0s)
+
+==============================================================
+  PARTE 5: Phi7 DOUBLE THREATS (x <= 10000)
+==============================================================
+  Phi7-primos com a <= 10000: 953  (0.1s)
+
+  Phi7 double threats (x <= 10000): 0  (0.0s)
+
+==============================================================
+  PARTE 6: ESTATISTICAS DE CASCATA
+==============================================================
+
+  Estatisticas Phi3(p) para primos p < 10000:
+    1227 primos, media fatores: 2.72, media =1(mod 3): 2.22  (0.0s)
+      1 fatores: 115 (9.4%)
+      2 fatores: 397 (32.4%)
+      3 fatores: 468 (38.1%)
+      4 fatores: 211 (17.2%)
+      5 fatores: 35 (2.9%)
+      6 fatores: 1 (0.1%)
+
+  Estatisticas Phi5(p) para primos p < 10000:
+    1226 primos, media fatores: 2.95, media =1(mod 5): 2.70  (0.8s)
+      1 fatores: 104 (8.5%)
+      2 fatores: 327 (26.7%)
+      3 fatores: 427 (34.8%)
+      4 fatores: 278 (22.7%)
+      5 fatores: 76 (6.2%)
+      6 fatores: 13 (1.1%)
+      7 fatores: 1 (0.1%)
+
+  Estatisticas Phi7(p) para primos p < 10000:
+    1225 primos, media fatores: 2.98, media =1(mod 7): 2.82  (5.9s)
+      1 fatores: 99 (8.1%)
+      2 fatores: 342 (27.9%)
+      3 fatores: 412 (33.6%)
+      4 fatores: 252 (20.6%)
+      5 fatores: 98 (8.0%)
+      6 fatores: 18 (1.5%)
+      7 fatores: 4 (0.3%)
+
+==============================================================
+  PARTE 7: ANALISE DE GAPS Phi10(b) vs Phi5-valores
+==============================================================
+
+  Gap minimo entre Phi10(b) e Phi5-valores vizinhos:
+           b         gap_inferior         gap_superior      gap/b^3
+          10                 1710                 2020       1.7100
+         100              1970100              2000200       1.9701
+        1000           1997001000           2000002000       1.9970
+       10000        1999700010000        2000000020000       1.9997
+      100000     1999970000100000     2000000000200000       2.0000
+     1000000  1999997000001000000  2000000000002000000       2.0000
+
+==============================================================
+  RESUMO FINAL
+==============================================================
+
+  Teorema 2 (Phi5 squeeze)                           [PASS]
+  Teorema 4 (Phi7 squeeze)                           [PASS]
+  Phi3 todos tipo b^2 (x<=50000)                     [PASS]
+  Phi5 zero double (x<=100000)                       [PASS]
+  Phi5 zero triple (x<=10000)                        [PASS]
+  Phi7 zero double (x<=10000)                        [PASS]
+
+  Tempo total: 8.5s (0.1 min)
+
+  ==============================================================
+    TODOS OS TESTES PASSARAM
+
+    Para citar no paper:
+    "Computational search confirms zero double threats
+     for Phi5 with x <= 100000 and for Phi7 with x <= 10000."
+  ==============================================================
+
+  Resultados salvos em: resultados_busca.txt

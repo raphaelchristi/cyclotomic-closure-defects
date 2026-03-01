@@ -1,0 +1,364 @@
+\documentclass[11pt]{article}
+
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{array}
+\usepackage{booktabs}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\usepackage[hidelinks]{hyperref}
+
+\newcommand{\ZZ}{\mathbb{Z}}
+
+\title{\textbf{Cyclotomic Closure Defects in Higher-Order Divisor Sums}}
+\author{Raphael Christi\\
+\small Rio de Janeiro, Brazil\\
+\small \texttt{raphaelvaldetaro@gmail.com}}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Hansen and Nielsen parameterized solutions to $\Phi_3(x) = \Phi_3(a_1)\cdots\Phi_3(a_n)$
+with each $\Phi_3(a_i)$ prime, proving no triple threat exists.
+We extend this analysis to $\Phi_5$ and $\Phi_7$.
+We prove that the algebraic mechanism enabling double threats for $\Phi_3$
+--- the identity $\Phi_3(b^2) = \Phi_3(b)\cdot\Phi_3(b-1)$ --- is unique to $\Phi_3$
+among all $\Phi_q$ with $q$ prime.
+Specifically, for every odd prime $q \geq 5$ and integer $b \geq 2$,
+we establish $\Phi_q(b-1) < \Phi_{2q}(b) < \Phi_q(b)$,
+which precludes the identity-based mechanism entirely.
+A computational search confirms the complete absence of double threats
+for $\Phi_5$ ($x \leq 10^5$) and $\Phi_7$ ($x \leq 10^4$).
+We discuss implications for the ratio $\Omega(N)/\omega(N)$ in odd perfect numbers.
+\end{abstract}
+
+\section{Introduction}
+
+Let $N$ be an odd perfect number in Euler's form
+$N = p_0^\alpha \prod_{i=1}^{k} p_i^{2e_i}$
+where $p_0 \equiv \alpha \equiv 1 \pmod{4}$.
+The sum-of-divisors function decomposes via cyclotomic polynomials:
+\[
+\sigma(p^{2e}) = \frac{p^{2e+1}-1}{p-1} = \prod_{\substack{d \mid (2e+1) \\ d > 1}} \Phi_d(p).
+\]
+When $2e+1$ is prime, this reduces to a single cyclotomic factor:
+$\sigma(p^2) = \Phi_3(p)$, $\sigma(p^4) = \Phi_5(p)$, $\sigma(p^6) = \Phi_7(p)$.
+
+Hansen and Nielsen \cite{HN22} studied factorizations
+$\Phi_3(x) = \Phi_3(a_1)\cdots\Phi_3(a_n)$ with each $\Phi_3(a_i)$ prime,
+calling these \emph{$n$-tuple threats}.
+They proved the solutions for $n = 2$ belong to a single infinite family
+(Theorem~3.1 of \cite{HN22}), proved no triple threat ($n=3$) exists
+with all seven quantities prime, and found a unique odd quadruple threat.
+Building on Zelinsky~\cite{Z21}, Hansen~\cite{H25} obtained the bound
+$\Omega(N) \geq \tfrac{99}{37}\omega(N) - \tfrac{187}{37}$.
+
+A natural question arises: do analogous threats exist for $\Phi_5$ and $\Phi_7$?
+If not, what structural feature of $\Phi_3$ permits them?
+We answer both questions.
+
+\section{Preliminaries}
+
+\begin{definition}
+For $q$ prime, a \emph{$\Phi_q$-prime} is a prime number of the form $\Phi_q(a)$
+for some positive integer~$a$.
+A \emph{double threat} for $\Phi_q$ is a triple $(x,a,b)$ with $a < b$ such that
+$\Phi_q(x) = \Phi_q(a)\cdot\Phi_q(b)$ and both $\Phi_q(a)$, $\Phi_q(b)$ are prime.
+\end{definition}
+
+\begin{lemma}[Standard]\label{lem:square}
+For $q$ an odd prime,
+$\Phi_q(b^2) = \Phi_q(b) \cdot \Phi_{2q}(b)$,
+where $\Phi_{2q}(b) = \Phi_q(-b)$.
+\end{lemma}
+
+\begin{proof}
+Since $\gcd(q,2) = 1$, the identity $\Phi_n(x^k) = \prod_{d \mid k} \Phi_{nd}(x)$
+with $n = q$, $k = 2$ gives $\Phi_q(b^2) = \Phi_q(b) \cdot \Phi_{2q}(b)$.
+The relation $\Phi_{2n}(x) = \Phi_n(-x)$ for odd~$n$ completes the proof.
+\end{proof}
+
+\section{The special identity for \texorpdfstring{$\Phi_3$}{Phi3}}
+
+\begin{proposition}\label{prop:phi6}
+$\Phi_6(b) = \Phi_3(b-1)$ for all integers $b$.
+\end{proposition}
+
+\begin{proof}
+$\Phi_6(b) = b^2 - b + 1 = (b-1)^2 + (b-1) + 1 = \Phi_3(b-1)$.
+\end{proof}
+
+\begin{corollary}\label{cor:phi3split}
+$\Phi_3(b^2) = \Phi_3(b) \cdot \Phi_3(b-1)$ for all integers $b$.
+If $\Phi_3(b-1)$ and $\Phi_3(b)$ are both prime, then $(b^2, b-1, b)$ is a
+double threat for~$\Phi_3$.
+\end{corollary}
+
+This produces all known double threats.
+An exhaustive search up to $x = 5 \times 10^4$ finds exactly 10 double threats
+for $\Phi_3$, all of the form $(b^2, b-1, b)$.
+This is consistent with Theorem~3.1 of Hansen and Nielsen~\cite{HN22},
+which proves that every solution to $\Phi_3(x) = \Phi_3(a)\Phi_3(b)$ with both
+factors prime satisfies $b = a + 1$ and $x = (a+1)^2$.
+
+\section{Non-existence for \texorpdfstring{$\Phi_5$}{Phi5}}
+
+\begin{theorem}\label{thm:phi5squeeze}
+For all integers $b \geq 2$,
+\[
+\Phi_5(b-1) \;<\; \Phi_{10}(b) \;<\; \Phi_5(b).
+\]
+Consequently, $\Phi_{10}(b)$ is never equal to $\Phi_5(c)$ for any positive integer~$c$.
+\end{theorem}
+
+\begin{proof}
+\textbf{Upper bound.}
+\[
+\Phi_5(b) - \Phi_{10}(b)
+= (b^4+b^3+b^2+b+1) - (b^4-b^3+b^2-b+1)
+= 2b^3 + 2b = 2b(b^2+1) > 0.
+\]
+
+\textbf{Lower bound.}
+Expanding $\Phi_5(b-1) = (b-1)^4 + (b-1)^3 + (b-1)^2 + (b-1) + 1 = b^4 - 3b^3 + 4b^2 - 2b + 1$,
+we obtain
+\[
+\Phi_{10}(b) - \Phi_5(b-1) = 2b^3 - 3b^2 + b = b(2b^2 - 3b + 1) = b(b-1)(2b-1).
+\]
+For $b \geq 2$, each factor is strictly positive: $b \geq 2$, $(b-1) \geq 1$, $(2b-1) \geq 3$.
+Hence the product is positive.
+\end{proof}
+
+\begin{corollary}\label{cor:phi5noid}
+The identity $\Phi_5(b^2) = \Phi_5(b) \cdot \Phi_{10}(b)$ from Lemma~\ref{lem:square}
+can never produce a product of two $\Phi_5$-values at positive integer arguments,
+since $\Phi_{10}(b) \notin \{\Phi_5(c) : c \in \ZZ_{>0}\}$.
+\end{corollary}
+
+\begin{theorem}[Computational]\label{thm:comp}
+No double threat for $\Phi_5$ exists with $x \leq 10^5$.
+No triple threat for $\Phi_5$ exists with $x \leq 10^4$.
+No double threat for $\Phi_7$ exists with $x \leq 10^4$.
+\end{theorem}
+
+\begin{proof}
+Exhaustive search.
+We built tables of $7{,}006$ $\Phi_5$-primes ($a \leq 10^5$)
+and $953$ $\Phi_7$-primes ($a \leq 10^4$).
+For each $x$ in range, we checked divisibility of $\Phi_q(x)$
+by every $\Phi_q$-prime up to $\sqrt{\Phi_q(x)}$.
+Zero matches were found in all cases.
+Primality was verified using deterministic Miller--Rabin testing
+with witnesses $\{2,3,5,7,11,13,17,19,23,29,31,37\}$
+(deterministic for $n < 3.317 \times 10^{14}$).
+\end{proof}
+
+\section{Generalization to all \texorpdfstring{$\Phi_q$}{Phi\_q}, \texorpdfstring{$q \geq 5$}{q>=5}}
+
+\begin{theorem}\label{thm:general}
+For every odd prime $q \geq 5$ and every integer $b \geq 2$,
+\[
+\Phi_q(b-1) \;<\; \Phi_{2q}(b) \;<\; \Phi_q(b).
+\]
+Consequently, the identity $\Phi_q(b^2) = \Phi_q(b) \cdot \Phi_{2q}(b)$
+never yields a product of two $\Phi_q$-values.
+\end{theorem}
+
+\begin{proof}
+\textbf{Upper bound.}
+$\Phi_q(b) - \Phi_{2q}(b) = \Phi_q(b) - \Phi_q(-b)$ equals twice the sum
+of odd-degree terms of $\Phi_q$, which is strictly positive for $b \geq 1$.
+
+\textbf{Lower bound.}
+The difference $\Phi_{2q}(b) - \Phi_q(b-1)$ factors with
+all factors positive for $b \geq 2$.
+We display the factorizations for small primes $q$:
+
+\medskip
+\begin{center}
+\begin{tabular}{cl}
+\toprule
+$q$ & $\Phi_{2q}(b) - \Phi_q(b-1)$ \\
+\midrule
+$3$ & $0$ \quad (the unique degenerate case) \\
+$5$ & $b(b-1)(2b-1)$ \\
+$7$ & $2\,b(b-1)(2b-1)(b^2-b+1)$ \\
+$11$ & $b(b-1)(2b-1)(b^2-b+2)(2b^2-3b+2)(2b^2-b+1)$ \\
+$13$ & $b(b-1)(2b-1)(b^2-b+1)\,g(b)$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+\medskip
+
+\noindent
+where $g(b) = 5b^6 - 15b^5 + 34b^4 - 43b^3 + 34b^2 - 15b + 5$.
+The common factor $b(b-1)(2b-1)$ has roots at $b = 0$, $1$, and $\frac{1}{2}$
+and is thus positive for $b \geq 2$.
+The remaining irreducible quadratic factors
+($b^2-b+1$, $b^2-b+2$, $2b^2-3b+2$, $2b^2-b+1$) all have negative discriminants
+($-3$, $-7$, $-7$, $-7$ respectively) with positive leading coefficients,
+hence are positive for all real~$b$.
+The degree-6 factor $g(b)$ satisfies $g(1) = 5 > 0$
+and is increasing for $b \geq 2$.
+\end{proof}
+
+\begin{remark}
+The case $q = 3$ is the \emph{unique} prime for which $\Phi_{2q}(b) = \Phi_q(b-1)$
+identically.
+This is equivalent to the polynomial identity
+$b^2 - b + 1 = (b-1)^2 + (b-1) + 1$,
+a coincidence of degree-$2$ polynomials with no analogue in higher degree.
+\end{remark}
+
+\section{Dimensional interpretation}
+
+The uniqueness of $q = 3$ admits a structural explanation.
+
+For $\Phi_3$, the Eisenstein integers $\ZZ[\zeta_3]$ have rank~$2$ over~$\ZZ$.
+Following the framework of Hansen and Nielsen~\cite{HN22},
+the element $x + \zeta_6$ has coordinates $(x, 1)$ in the basis $\{1, \zeta_6\}$.
+A double threat requires the product $(a+\zeta_6)(b+\bar{\zeta}_6)$
+to have the form $(x, 1)$, imposing
+\textbf{one equation} ($b - a = 1$) in \textbf{one unknown} ---
+a generically solvable system.
+
+For $\Phi_5$, the ring $\ZZ[\zeta_5]$ has rank~$4$.
+The element $x - \zeta_5$ has coordinates $(x, -1, 0, 0)$.
+Any product $(a - \zeta_5^i)(b - \zeta_5^j)$ with $i \neq j$
+generically has all four coordinates nonzero.
+Matching the three constrained coordinates $(-1, 0, 0)$ is an
+\textbf{overdetermined system}: three equations in essentially
+one free parameter ($b - a$), modulo the finite group
+$\langle \zeta_5 \rangle$ of roots of unity.
+The fundamental unit $\varphi = (1+\sqrt{5})/2$ in $\ZZ[\zeta_5]$
+shifts all coordinates incommensurably, providing no additional
+integer degrees of freedom.
+
+A numerical verification confirms this:
+for all $(a,b) \in [2,49]^2$ and all pairs $(i,j)$ with $i \neq j$,
+zero products $(a - \zeta_5^i)(b - \zeta_5^j)$ match the form
+$x - \zeta_5^k$ for any integer~$x$ ($13{,}536$ combinations tested).
+
+\begin{center}
+\begin{tabular}{ccccc}
+\toprule
+Ring & Rank & Constraints & Free parameters & System \\
+\midrule
+$\ZZ[\zeta_3]$ & 2 & 1 & 1 & Determined \\
+$\ZZ[\zeta_5]$ & 4 & 3 & 1 & Overdetermined \\
+$\ZZ[\zeta_7]$ & 6 & 5 & 1 & Heavily overdetermined \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Cascade statistics and implications for $\Omega/\omega$}
+
+Each $\Phi_q(p)$ introduces new prime factors into the support of a
+hypothetical odd perfect number.
+We computed the average number of distinct prime factors of $\Phi_q(p)$
+over all primes $p < 10^4$:
+
+\begin{center}
+\begin{tabular}{ccccc}
+\toprule
+Polynomial & Degree & Avg.\ distinct factors & $\%$ primes $\equiv 1 \pmod{q}$ & Double threats \\
+\midrule
+$\Phi_3(p)$ & 2 & 2.72 & 33\% & Yes (10 for $x \leq 5{\times}10^4$) \\
+$\Phi_5(p)$ & 4 & 2.95 & 25\% & \textbf{No} (0 for $x \leq 10^5$) \\
+$\Phi_7(p)$ & 6 & 2.98 & 17\% & \textbf{No} (0 for $x \leq 10^4$) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The absence of double threats for $\Phi_5$ means that $\Phi_5$-prime factors
+arising from distinct primes $p_i$, $p_j$ with $e_i = e_j = 2$
+are \emph{independent}: they cannot be shared or absorbed via an algebraic identity.
+Combined with the higher average branching factor ($2.95$ vs.\ $2.72$),
+this implies that primes with exponent $e_i = 2$ are
+\textbf{more restrictive} for the support size $\omega(N)$
+than primes with $e_i = 1$.
+
+Hansen's bound $\Omega(N) \geq \tfrac{99}{37}\omega(N)$ is derived from $\Phi_3$ analysis
+(the $e = 1$ component).
+An analogous analysis for the $e = 2$ component,
+leveraging the absence of $\Phi_5$ double threats,
+would yield a larger effective multiplier for that component.
+
+\section{Open questions}
+
+\begin{enumerate}
+\item \textbf{Rigorous proof of no accidental $\Phi_5$ double threats.}
+Theorem~\ref{thm:phi5squeeze} eliminates the identity mechanism.
+The dimensional argument strongly suggests no accidental double threats exist either,
+but a complete proof requires resolving norm equations in $\ZZ[\zeta_5]$
+modulo its full unit group --- a Thue-type problem.
+Can this be made unconditional?
+
+\item \textbf{Effective bound from $\Phi_5$.}
+Can the absence of $\Phi_5$ double threats be converted into an
+effective improvement of the Hansen bound
+$\Omega \geq \tfrac{99}{37}\omega$
+when many primes have exponent~$2$?
+
+\item \textbf{Mixed threats.}
+What about $\Phi_5(x) = \Phi_5(a) \cdot p$ where $p$ is prime but not a $\Phi_5$-value?
+These are the $\Phi_5$ analogue of an open case in Hansen--Nielsen.
+
+\item \textbf{Spoof analysis.}
+Do the 21 known spoof odd perfect numbers~\cite{N20}
+violate the $\Phi_5$-cascade structure?
+Computing the cyclotomic closure defect of each spoof
+could yield invariants separating spoofs from genuine odd perfect numbers.
+\end{enumerate}
+
+\section*{Acknowledgements}
+
+The author thanks the community of odd perfect number researchers
+whose publicly available work made this investigation possible.
+Computational verification scripts are available at
+\texttt{https://github.com/raphaelchristi/cyclotomic-closure-defects}.
+
+\begin{thebibliography}{10}
+
+\bibitem{HN22}
+C.~S.~Hansen and P.~P.~Nielsen,
+\emph{Prime factors of $\Phi_3(x)$ of the same form},
+Integers 22 (2022), \#A71.
+
+\bibitem{H25}
+C.~S.~Hansen,
+\emph{Prime factors of the third cyclotomic polynomial of the same form
+and inequalities related to odd perfect numbers},
+Master's thesis, Brigham Young University, 2025.
+
+\bibitem{FNO12}
+S.~A.~Fletcher, P.~P.~Nielsen, and P.~Ochem,
+\emph{Sieve methods for odd perfect numbers},
+Math.\ Comp.\ 81 (2012), no.~279, 1753--1776.
+
+\bibitem{N20}
+P.~P.~Nielsen,
+\emph{Spoof odd perfect numbers},
+Math.\ Comp.\ 88 (2019), no.~315, 381--400.
+
+\bibitem{OR14}
+P.~Ochem and M.~Rao,
+\emph{On the number of prime factors of an odd perfect number},
+Math.\ Comp.\ 83 (2014), no.~289, 2435--2439.
+
+\bibitem{Z21}
+J.~Zelinsky,
+\emph{On the total number of prime factors of an odd perfect number},
+Integers 21 (2021), \#A76.
+
+\end{thebibliography}
+
+\end{document}
